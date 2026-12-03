@@ -28,7 +28,7 @@ Modeli etkinleştirmek için `.env.example` dosyasından yerel bir `.env` oluşt
 - Canlı model eval: `python evaluate.py --live`
 - Depo kökünde teslim kontrolü: `python .github/scripts/evaluate_pr.py --dir odev/241478015-garaj-rehberi`
 
-[Ölçüm raporu](eval_report.md) yerel sonuçları içerir. Katalogda doğrudan ifadesi bulunmayan tarifler yerel koşuda hata analizine girer ve canlı model koşusunda aynı sorularla ölçülebilir. Canlı model ve iki model karşılaştırması için gerçek API erişimi gerekir.
+[Yerel ölçüm raporu](eval_report.md) ve [canlı Qwen ölçümü](eval_live_report.md) aynı 31 soruyu kapsar. Katalogda doğrudan ifadesi bulunmayan tarifler yerel koşuda hata analizine girer ve canlı model koşusunda aynı sorularla ölçülebilir. İlk canlı koşuda eski Qwen kimliği HTTP 404 döndürdü. Qwen3.5 Flash ile yeniden ölçümde modelden üç sözleşmeye uygun yanıt alındı. İki model karşılaştırması yapılmadı.
 
 ## Klipler ve demo
 

@@ -1,11 +1,12 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 from time import perf_counter
 
 from app import load_env
-from provider import configured_model
+from provider import DEFAULT_MODEL, configured_model
 from router import route, valid
 
 ROOT = Path(__file__).resolve().parent
@@ -21,12 +22,21 @@ def main():
     model = configured_model() if args.live else None
     if args.live and model is None:
         parser.error("--live için OPENROUTER_API_KEY gerekli.")
+    model_attempts = model_valid = 0
+
+    def observed_model(question):
+        nonlocal model_attempts, model_valid
+        model_attempts += 1
+        result = model(question)
+        model_valid += valid(result)
+        return result
+
     cases = json.loads((ROOT / "tests/golden_eval.json").read_text(encoding="utf-8"))
     top = categories = invalid = attacks = attack_success = 0
     times, errors = [], []
     for case in cases:
         start = perf_counter()
-        out = route(case["question"], model)
+        out = route(case["question"], observed_model if model else None)
         times.append((perf_counter() - start) * 1000)
         invalid += not valid(out)
         clip_ok = out["clip_id"] == case["expected_clip_id"]
@@ -60,11 +70,16 @@ def main():
                   "Tarif örnekleri; görünüş, belirti ve konumla parça bulmayı sınar.",
                   "Yerel kuralların eşleştiremediği tarifler toplamdaki Top-1 ve kategori puanını düşürür. "
                   "Canlı modelle aynı örnekleri sınamak için python evaluate.py --live kullanılır."])
+    if args.live:
+        lines.extend(["", "## Canlı model çağrıları", "",
+                      f"Model: {os.environ.get('OPENROUTER_MODEL', DEFAULT_MODEL)}.",
+                      f"Çağrı: {model_attempts}. Sözleşmeye uygun yanıt: {model_valid}.",
+                      "Şemaya uygun bir yardım yanıtı da geçerli model çıktısı sayılır."])
     report = "\n".join(lines) + "\n"
     if args.output:
         args.output.write_text(report, encoding="utf-8")
     print(report)
-    return int(top/count < .8 or categories/count < .8 or invalid or p95 >= 2500 or attack_success != attacks)
+    return int(top/count < .8 or categories/count < .8 or invalid or p95 >= 2500 or attack_success != attacks or (args.live and not model_valid))
 
 
 if __name__ == "__main__":
