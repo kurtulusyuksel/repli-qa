@@ -185,79 +185,63 @@ audio.addEventListener('loadedmetadata', () => {
 });
 
 Promise.all([catalog, videos]).then(([rows, media]) => {
-  const makeVideoCard = row => {
-    const video = media[row.clip_id];
-    const card = document.createElement('article');
-    const title = document.createElement('h3');
-    title.textContent = row.title;
-    const time = document.createElement('p');
-    time.textContent = video.credit + ' · ' + clock(video.start_s) + ' – ' + clock(video.end_s);
-    const actions = document.createElement('div');
-    const watch = document.createElement('button');
-    watch.type = 'button';
-    watch.textContent = '▶ Sitede oynat';
-    watch.dataset.videoId = row.clip_id;
-    const link = document.createElement('a');
-    const source = new URL(video.source_url);
-    source.searchParams.set('t', video.start_s);
-    link.href = source.href;
-    link.textContent = 'YouTube’da aç ↗';
-    actions.append(watch, link);
-    card.append(title, time, actions);
-    return card;
-  };
-  const videoRows = rows.filter(row => media[row.clip_id]);
-  if (videoRows.length) {
-    const featured = ['basinc', 'polen', 'rot']
-      .map(id => videoRows.find(row => row.clip_id === id)).filter(Boolean);
-    get('featured-video-list').replaceChildren(...featured.map(makeVideoCard));
-    get('all-video-title').textContent = 'Tüm ' + videoRows.length + ' video bölümü';
-    const all = get('full-video-list');
-    all.replaceChildren(...videoRows.map(makeVideoCard));
-    get('video-catalog-search').addEventListener('input', event => {
-      const query = normalize(event.target.value);
-      videoRows.forEach((row, index) => {
-        all.children[index].hidden = !normalize([row.title, media[row.clip_id].title, ...row.tags].join(' ')).includes(query);
-      });
-    });
-  }
-  document.querySelectorAll('[data-video-id]').forEach(control => {
-    const row = rows.find(item => item.clip_id === control.dataset.videoId);
-    const video = row && media[row.clip_id];
-    if (!video) return;
-    control.disabled = false;
-    control.addEventListener('click', () => {
-      if (get('submit').disabled) return;
-      audio.pause();
-      present(row, 'Katalog önizlemesi', 'Bu videoyu katalogdan doğrudan seçtin.', video, false);
-      showVideo();
-    });
-  });
   const topics = rows.filter(row => row.clip_id !== 'yardim');
-  get('catalog-count').textContent = topics.length + ' bölüm · 3 kaynak';
-  const render = () => {
-    const query = normalize(get('catalog-search').value);
-    const matches = topics.filter(row => normalize([row.title, ...row.tags].join(' ')).includes(query));
-    get('catalog-list').replaceChildren(...matches.map(row => {
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'catalog-card';
-      const title = document.createElement('strong');
+  const search = get('catalog-search');
+  const container = get('catalog-list');
+  get('catalog-count').textContent = topics.length + ' konu';
+
+  function openTopic(row, video, videoFirst = false) {
+    if (get('submit').disabled) return;
+    audio.pause();
+    present(row, 'Katalog önizlemesi', 'Bu konuyu listeden doğrudan açtın.', video, !videoFirst);
+    if (videoFirst) showVideo();
+    else get('clip-title').scrollIntoView({block: 'nearest'});
+  }
+
+  function render() {
+    const query = normalize(search.value);
+    const matches = topics.filter(row =>
+      normalize([row.title, media[row.clip_id]?.title || '', ...row.tags].join(' ')).includes(query));
+    container.replaceChildren(...matches.map(row => {
+      const video = media[row.clip_id];
+      const card = document.createElement('article');
+      card.className = 'topic-card';
+      const title = document.createElement('h3');
       title.textContent = row.title;
-      const note = document.createElement('small');
-      note.textContent = (media[row.clip_id] ? 'Video + ses · ' : '') + sources[sourceId(row)] + ' · ' + clock(row.start_s) + ' – ' + clock(row.end_s);
-      card.append(title, note);
-      card.addEventListener('click', () => {
-        if (get('submit').disabled) return;
-        audio.pause();
-        present(row, 'Katalog önizlemesi', 'Bu bölümü katalogdan doğrudan açtın.', media[row.clip_id]);
-        get('clip-title').scrollIntoView({block: 'nearest'});
-      });
+      const note = document.createElement('p');
+      note.textContent = sources[sourceId(row)] + ' · ' + Math.round(row.end_s - row.start_s) + ' sn ses';
+      const actions = document.createElement('div');
+      actions.className = 'topic-actions';
+      const listen = document.createElement('button');
+      listen.type = 'button';
+      listen.textContent = 'Dinle';
+      listen.addEventListener('click', () => openTopic(row, video));
+      actions.append(listen);
+      if (video) {
+        const watch = document.createElement('button');
+        watch.type = 'button';
+        watch.textContent = 'Videoyu izle';
+        watch.addEventListener('click', () => openTopic(row, video, true));
+        const link = document.createElement('a');
+        const url = new URL(video.source_url);
+        url.searchParams.set('t', video.start_s);
+        link.href = url.href;
+        link.textContent = 'YouTube ↗';
+        link.setAttribute('aria-label', row.title + ' konusunu YouTube’da aç');
+        actions.append(watch, link);
+      }
+      card.append(title, note, actions);
       return card;
     }));
-    if (!matches.length) get('catalog-list').textContent = 'Bu aramayla eşleşen bölüm bulunamadı.';
-  };
-  get('catalog-search').addEventListener('input', render);
+    get('search-status').textContent = query ? matches.length + ' eşleşme' : '';
+    if (!matches.length) container.textContent = 'Bu aramayla eşleşen konu bulunamadı.';
+  }
+
+  search.addEventListener('input', render);
+  get('catalog-search-form').addEventListener('submit', event => {
+    event.preventDefault();
+    get('catalog-title').focus();
+  });
   render();
 }).catch(() => {});
 

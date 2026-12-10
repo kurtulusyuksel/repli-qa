@@ -4,34 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garaj Rehberi v2</title>
-<link rel="stylesheet" href="./style.css?v=all20">
-<script src="./app.js?v=all20" defer></script>
+<link rel="stylesheet" href="./style.css?v=topics">
+<script src="./app.js?v=topics" defer></script>
 </head>
 <body>
 <main>
 <header><p class="tag">ARAÇ PARÇALARINI TANI</p><h1>Garaj <em>Rehberi.</em></h1><p>Bir parçayı adıyla, görünüşüyle veya gördüğün belirtiyle tarif et. İlgili ses bölümünü dinle.</p></header>
-<section class="panel video-shelf" aria-labelledby="video-shelf-title">
-<h2 id="video-shelf-title">Video bölümleri</h2>
-<div class="video-shelf-list" id="featured-video-list">
-<article><h3>Lastik basıncı gözle anlaşılır mı?</h3><p>Shoularify · 10:18–10:48</p>
-<div><button type="button" data-video-id="basinc" disabled>▶ Sitede oynat</button>
-<a href="https://www.youtube.com/watch?v=dv7tUi794qs&amp;t=618">YouTube’da aç ↗</a></div></article>
-<article><h3>Açık hava filtresi nedir?</h3><p>Online Tamirci · 10:40–11:28</p>
-<div><button type="button" data-video-id="hava" disabled>▶ Sitede oynat</button>
-<a href="https://www.youtube.com/watch?v=QrOQOjv8G44&amp;t=640">YouTube’da aç ↗</a></div></article>
-</div>
-<details id="all-videos"><summary id="all-video-title">Tüm video bölümleri</summary>
-<label for="video-catalog-search">Videolarda konu ara</label>
-<input id="video-catalog-search" type="search" placeholder="Örn. polen filtresi, silecek, Z rot">
-<div class="video-shelf-list" id="full-video-list"></div>
-</details>
-</section>
 <div class="grid">
 <section class="panel">
 <form id="question-form">
 <label for="question">Aracında neyi merak ediyorsun?</label>
 <textarea id="question" maxlength="500" rows="3" placeholder="Camı silen lastik çizgi bırakıyor…"></textarea>
 <button id="submit">Klibi bul <span aria-hidden="true">→</span></button>
+</form>
+<form id="catalog-search-form" class="topic-search" role="search">
+<label for="catalog-search">Konu ara</label>
+<div class="search-row">
+<input id="catalog-search" type="search" placeholder="Örn. polen filtresi, silecek, Z rot">
+<button type="submit">Konulara git ↓</button>
+</div>
+<small id="search-status" aria-live="polite"></small>
 </form>
 <button class="featured-video" type="button" data-featured-question="Lastik basıncını gözle anlayabilir miyim?">
 <span aria-hidden="true">▶</span><span><strong>Sesli örneği dene</strong><small>Lastik basıncı · İstersen ilgili videoyu da izle</small></span>
@@ -78,13 +70,9 @@
 </div>
 </section>
 </div>
-<section class="panel catalog" aria-labelledby="catalog-title">
-<details id="catalog-drawer">
-<summary id="catalog-title">Kayıt kataloğunu keşfet <span id="catalog-count"></span></summary>
-<label for="catalog-search">Konu ara</label>
-<input id="catalog-search" type="search" placeholder="Örn. silecek, akü, lastik">
+<section class="panel catalog" id="topics" aria-labelledby="catalog-title">
+<h2 id="catalog-title" tabindex="-1">Konular <span id="catalog-count"></span></h2>
 <div id="catalog-list" class="catalog-list"></div>
-</details>
 </section>
 </main>
 </body>
