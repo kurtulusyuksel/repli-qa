@@ -4,14 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garaj Rehberi v2</title>
-<link rel="stylesheet" href="./style.css?v=topics">
+<link rel="stylesheet" href="./style.css?v=ferah1">
 <script src="./app.js?v=tarif4" defer></script>
 </head>
 <body>
 <main>
-<header><p class="tag">ARAÇ PARÇALARINI TANI</p><h1>Garaj <em>Rehberi.</em></h1><p>Bir parçayı adıyla, görünüşüyle veya gördüğün belirtiyle tarif et. İlgili ses bölümünü dinle.</p></header>
+<header class="hero">
+<div class="hero-copy">
+<p class="tag">ARAÇ PARÇALARINI TANI</p>
+<h1>Garaj <em>Rehberi.</em></h1>
+<p>Bir parçayı tarif et, ilgili kısa anlatımı dinle veya videonun o bölümünü izle.</p>
+</div>
+<img class="hero-photo" src="./assets/garaj-bakim.webp" width="1150" height="647" alt="">
+</header>
 <div class="grid">
-<section class="panel">
+<section class="panel question-panel">
 <form id="question-form">
 <label for="question">Aracında neyi merak ediyorsun?</label>
 <textarea id="question" maxlength="500" rows="3" placeholder="Camı silen lastik çizgi bırakıyor…"></textarea>
