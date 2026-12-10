@@ -13,7 +13,7 @@ const sources = {
 const sourceId = row => row.source_url.split('/').pop().replace(/\.mp3$/, '');
 const normalize = text => text.toLocaleLowerCase('tr').replaceAll('ı', 'i')
   .normalize('NFKD').replace(/\p{M}/gu, '').trim().replace(/\s+/g, ' ');
-const catalog = fetch('./catalog.json?v=all20').then(response => {
+const catalog = fetch('./catalog.json?v=tarif4').then(response => {
   if (!response.ok) throw new Error('Katalog alınamadı.');
   return response.json();
 });
@@ -26,7 +26,7 @@ const videos = fetch('./videos.json?v=all20').then(response => response.ok ? res
 const selectionEndpoint = document.querySelector('meta[name="selection-endpoint"]')?.content || './api/route';
 const staticMode = location.hostname.endsWith('.github.io') && selectionEndpoint === './api/route';
 const localRules = staticMode
-  ? fetch('./rules.json').then(response => {
+  ? fetch('./rules.json?v=tarif4').then(response => {
       if (!response.ok) throw new Error('Yerel kurallar bulunamadı.');
       return response.json();
     })
