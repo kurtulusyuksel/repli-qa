@@ -5,6 +5,14 @@ const audio = get('clip-audio');
 const status = get('status');
 const button = get('play');
 const labels = {keyword: 'Anahtar kelime', llm: 'LLM', fallback: 'Güvenli fallback'};
+const sources = {
+  'gorus-ve-kabin': 'Görüş ve kabin',
+  'tekerlek-ve-guvenlik': 'Tekerlek ve güvenlik',
+  'motor-ve-elektrik': 'Motor ve elektrik'
+};
+const sourceId = row => row.source_url.split('/').pop().replace(/\.mp3$/, '');
+const normalize = text => text.toLocaleLowerCase('tr').replaceAll('ı', 'i')
+  .normalize('NFKD').replace(/\p{M}/gu, '').trim().replace(/\s+/g, ' ');
 const catalog = fetch('./catalog.json').then(response => {
   if (!response.ok) throw new Error('Katalog alınamadı.');
   return response.json();
@@ -14,14 +22,20 @@ let clip;
 let stopTimer;
 
 const selectionEndpoint = document.querySelector('meta[name="selection-endpoint"]')?.content || './api/route';
+const staticMode = location.hostname.endsWith('.github.io') && selectionEndpoint === './api/route';
+const localRules = staticMode
+  ? fetch('./rules.json').then(response => {
+      if (!response.ok) throw new Error('Yerel kurallar bulunamadı.');
+      return response.json();
+    })
+  : null;
+localRules?.catch(() => {});
+
 
 async function localDecision(question) {
+  const rules = await localRules;
   const started = performance.now();
-  const response = await fetch('./rules.json');
-  if (!response.ok) throw new Error('Yerel kurallar bulunamadı.');
-  const rules = await response.json();
-  const query = question.toLocaleLowerCase('tr').replaceAll('ı', 'i')
-    .normalize('NFKD').replace(/\p{M}/gu, '').trim().replace(/\s+/g, ' ');
+  const query = normalize(question);
   const decide = (clipId, reason) => {
     const fallback = clipId === 'yardim';
     return {clip_id: clipId, confidence: fallback ? 0 : 1, reason, fallback,
@@ -89,15 +103,72 @@ audio.addEventListener('timeupdate', () => { showProgress(); checkEnd(); });
 audio.addEventListener('seeked', checkEnd);
 button.addEventListener('click', () => { if (audio.paused) void startClip(); else audio.pause(); });
 
+function present(row, label, reason) {
+  clip = row;
+  const source = new URL(row.source_url, document.baseURI);
+  audio.src = source.href;
+  audio.currentTime = row.start_s;
+  get('source').href = source.href;
+  get('clip-title').textContent = row.title;
+  get('times').textContent = clock(row.start_s) + ' – ' + clock(row.end_s);
+  get('metrics').textContent = label;
+  get('transcript').textContent = row.transcript;
+  get('reason').textContent = reason;
+  get('progress').value = 0;
+  get('source-range').style.left = '0%';
+  get('source-range').style.width = '0%';
+  get('source-caption').textContent = sources[sourceId(row)] + ' · ' +
+    (row.end_s - row.start_s).toFixed(1).replace('.', ',') + ' saniyelik bölüm';
+  status.textContent = 'SEÇİLEN KAYIT BÖLÜMÜ';
+  get('details').hidden = false;
+  void startClip();
+}
+
+audio.addEventListener('loadedmetadata', () => {
+  if (!clip || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+  get('source-range').style.left = (clip.start_s / audio.duration * 100) + '%';
+  get('source-range').style.width = ((clip.end_s - clip.start_s) / audio.duration * 100) + '%';
+});
+
+catalog.then(rows => {
+  const topics = rows.filter(row => row.clip_id !== 'yardim');
+  get('catalog-count').textContent = topics.length + ' bölüm · 3 kaynak';
+  const render = () => {
+    const query = normalize(get('catalog-search').value);
+    const matches = topics.filter(row => normalize([row.title, ...row.tags].join(' ')).includes(query));
+    get('catalog-list').replaceChildren(...matches.map(row => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'catalog-card';
+      const title = document.createElement('strong');
+      title.textContent = row.title;
+      const note = document.createElement('small');
+      note.textContent = sources[sourceId(row)] + ' · ' + clock(row.start_s) + ' – ' + clock(row.end_s);
+      card.append(title, note);
+      card.addEventListener('click', () => {
+        if (get('submit').disabled) return;
+        audio.pause();
+        present(row, 'Katalog önizlemesi', 'Bu bölümü katalogdan doğrudan açtın.');
+        get('clip-title').scrollIntoView({block: 'nearest'});
+      });
+      return card;
+    }));
+    if (!matches.length) get('catalog-list').textContent = 'Bu aramayla eşleşen bölüm bulunamadı.';
+  };
+  get('catalog-search').addEventListener('input', render);
+  render();
+}).catch(() => {});
+
 document.querySelectorAll('[data-question]').forEach(button => {
   button.addEventListener('click', () => {
     get('question').value = button.dataset.question;
-    get('question').focus();
+    form.requestSubmit();
   });
 });
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (get('submit').disabled) return;
   get('submit').disabled = true;
   audio.pause();
   clip = null;
@@ -112,16 +183,16 @@ form.addEventListener('submit', async event => {
     const rows = await catalog;
     try {
       const question = get('question').value;
-      if (location.hostname.endsWith('.github.io') && selectionEndpoint === './api/route') {
+      if (staticMode) {
         decision = await localDecision(question);
       } else {
-      const response = await fetch(selectionEndpoint, {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({question: get('question').value}),
-        signal: AbortSignal.timeout(4000)
-      });
-      if (!response.ok) throw new Error('Servis hatası');
-      decision = await response.json();
+        const response = await fetch(selectionEndpoint, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({question}),
+          signal: AbortSignal.timeout(4000)
+        });
+        if (!response.ok) throw new Error('Servis hatası');
+        decision = await response.json();
       }
       clip = rows.find(row => row.clip_id === decision.clip_id);
       if (!clip || !Object.hasOwn(labels, decision.layer)) throw new Error('Geçersiz katalog seçimi');
@@ -133,19 +204,7 @@ form.addEventListener('submit', async event => {
     const delay = 500 - (performance.now() - submittedAt);
     if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
     waiting.pause();
-    const source = new URL(clip.source_url, document.baseURI);
-    audio.src = source.href;
-    audio.currentTime = clip.start_s;
-    get('source').href = source.href;
-    get('clip-title').textContent = clip.title;
-    get('times').textContent = clock(clip.start_s) + ' – ' + clock(clip.end_s);
-    get('metrics').textContent = labels[decision.layer] + ' · ' + decision.latency_ms + ' ms';
-    get('transcript').textContent = clip.transcript;
-    get('reason').textContent = decision.reason;
-    get('progress').value = 0;
-    status.textContent = 'SEÇİLEN KAYIT BÖLÜMÜ';
-    get('details').hidden = false;
-    void startClip();
+    present(clip, labels[decision.layer] + ' · ' + decision.latency_ms + ' ms', decision.reason);
   } catch {
     status.textContent = 'KATALOG HATASI';
     get('clip-title').textContent = 'Katalog şu anda açılamıyor.';
