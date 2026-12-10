@@ -68,3 +68,8 @@ h1{font-size:clamp(3.1rem,8vw,7rem);line-height:.98}
 .video-shelf button{padding:5px 9px;font-size:.8rem}
 .video-shelf a{color:var(--lime);font-size:.8rem}
 @media(max-width:560px){.video-shelf-list{grid-template-columns:1fr}}
+
+.video-shelf details{margin-top:12px}
+.video-shelf details label{margin-top:9px}
+.video-shelf #featured-video-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:780px){.video-shelf #featured-video-list{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}

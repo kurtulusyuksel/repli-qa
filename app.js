@@ -13,7 +13,7 @@ const sources = {
 const sourceId = row => row.source_url.split('/').pop().replace(/\.mp3$/, '');
 const normalize = text => text.toLocaleLowerCase('tr').replaceAll('ı', 'i')
   .normalize('NFKD').replace(/\p{M}/gu, '').trim().replace(/\s+/g, ' ');
-const catalog = fetch('./catalog.json?v=audio2').then(response => {
+const catalog = fetch('./catalog.json?v=all20').then(response => {
   if (!response.ok) throw new Error('Katalog alınamadı.');
   return response.json();
 });
@@ -21,7 +21,7 @@ catalog.catch(() => { status.textContent = 'KATALOG YÜKLENEMEDİ'; });
 let clip;
 let stopTimer;
 let selectedVideo;
-const videos = fetch('./videos.json?v=audio2').then(response => response.ok ? response.json() : {}).catch(() => ({}));
+const videos = fetch('./videos.json?v=all20').then(response => response.ok ? response.json() : {}).catch(() => ({}));
 
 const selectionEndpoint = document.querySelector('meta[name="selection-endpoint"]')?.content || './api/route';
 const staticMode = location.hostname.endsWith('.github.io') && selectionEndpoint === './api/route';
@@ -159,7 +159,7 @@ function present(row, label, reason, video = null, playAudio = true) {
   }
   clip = row;
   const source = new URL(row.source_url, document.baseURI);
-  source.searchParams.set('v', 'audio2');
+  source.searchParams.set('v', 'all20');
   audio.src = source.href;
   audio.currentTime = row.start_s;
   get('source').href = source.href;
@@ -185,6 +185,42 @@ audio.addEventListener('loadedmetadata', () => {
 });
 
 Promise.all([catalog, videos]).then(([rows, media]) => {
+  const makeVideoCard = row => {
+    const video = media[row.clip_id];
+    const card = document.createElement('article');
+    const title = document.createElement('h3');
+    title.textContent = row.title;
+    const time = document.createElement('p');
+    time.textContent = video.credit + ' · ' + clock(video.start_s) + ' – ' + clock(video.end_s);
+    const actions = document.createElement('div');
+    const watch = document.createElement('button');
+    watch.type = 'button';
+    watch.textContent = '▶ Sitede oynat';
+    watch.dataset.videoId = row.clip_id;
+    const link = document.createElement('a');
+    const source = new URL(video.source_url);
+    source.searchParams.set('t', video.start_s);
+    link.href = source.href;
+    link.textContent = 'YouTube’da aç ↗';
+    actions.append(watch, link);
+    card.append(title, time, actions);
+    return card;
+  };
+  const videoRows = rows.filter(row => media[row.clip_id]);
+  if (videoRows.length) {
+    const featured = ['basinc', 'polen', 'rot']
+      .map(id => videoRows.find(row => row.clip_id === id)).filter(Boolean);
+    get('featured-video-list').replaceChildren(...featured.map(makeVideoCard));
+    get('all-video-title').textContent = 'Tüm ' + videoRows.length + ' video bölümü';
+    const all = get('full-video-list');
+    all.replaceChildren(...videoRows.map(makeVideoCard));
+    get('video-catalog-search').addEventListener('input', event => {
+      const query = normalize(event.target.value);
+      videoRows.forEach((row, index) => {
+        all.children[index].hidden = !normalize([row.title, media[row.clip_id].title, ...row.tags].join(' ')).includes(query);
+      });
+    });
+  }
   document.querySelectorAll('[data-video-id]').forEach(control => {
     const row = rows.find(item => item.clip_id === control.dataset.videoId);
     const video = row && media[row.clip_id];

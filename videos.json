@@ -1,4 +1,60 @@
 {
+  "silecek": {
+    "title": "Silecek neden ses çıkarır?",
+    "source_url": "https://www.youtube.com/watch?v=3NkQLRVduV4",
+    "credit": "Online Tamirci",
+    "start_s": 20,
+    "end_s": 65,
+    "chapter": "Silecek lastiğinin camla temasında ortaya çıkan gıcırtının nedenleri."
+  },
+  "cam-suyu": {
+    "title": "Cam suyu neden az püskürür?",
+    "source_url": "https://www.youtube.com/watch?v=Q6ffStdvYxw",
+    "credit": "Online Tamirci",
+    "start_s": 395,
+    "end_s": 435,
+    "chapter": "Cam suyu fıskiyesinin zayıf püskürtmesi üzerine yayıncının belirlediği bölüm."
+  },
+  "polen": {
+    "title": "Polen filtresi tıkanırsa ne olur?",
+    "source_url": "https://www.youtube.com/watch?v=2E-SlxhTsKo",
+    "credit": "Online Tamirci",
+    "start_s": 66,
+    "end_s": 107,
+    "chapter": "Tıkanan kabin filtresinin hava akışı üzerindeki etkisi."
+  },
+  "far": {
+    "title": "Kısa far neden göz kamaştırabilir?",
+    "source_url": "https://www.youtube.com/watch?v=IjSC5wxyY8Y",
+    "credit": "bilgibaytexe",
+    "start_s": 0,
+    "end_s": 32,
+    "chapter": "Kısa ve uzun far ayrımı ile far ayarına odaklanan videonun giriş bölümü."
+  },
+  "sinyal": {
+    "title": "Dönüş sinyal kolunun mantığı",
+    "source_url": "https://www.youtube.com/watch?v=mIcnU-cG5EU",
+    "credit": "Güvenli Sürüşler Dileği",
+    "start_s": 0,
+    "end_s": 45,
+    "chapter": "Sinyal koluna ayrılmış videonun ilk 45 saniyesi."
+  },
+  "sis-fari": {
+    "title": "Mitsubishi ASX sis farı kumandası",
+    "source_url": "https://www.youtube.com/watch?v=4k7dHCmNDG4",
+    "credit": "Hypermiler",
+    "start_s": 0,
+    "end_s": 52,
+    "chapter": "Mitsubishi ASX örneği üzerinden sis farı kumandasına ayrılmış giriş bölümü."
+  },
+  "bijon": {
+    "title": "Bijon somunlarını tanı",
+    "source_url": "https://www.youtube.com/watch?v=NbDmW4PGZWQ",
+    "credit": "Tevhid Çocuk",
+    "start_s": 68,
+    "end_s": 110,
+    "chapter": "Lastik üzerindeki bijonların gösterildiği bölüm."
+  },
   "basinc": {
     "title": "Lastik basıncı gözle anlaşılır mı?",
     "source_url": "https://www.youtube.com/watch?v=dv7tUi794qs",
@@ -7,6 +63,70 @@
     "end_s": 648,
     "chapter": "Lastiklerin basıncını yalnızca görünüşe bakarak ayırt etmenin güçlüğü."
   },
+  "dis": {
+    "title": "Lastiğin iç tarafı neden aşınır?",
+    "source_url": "https://www.youtube.com/watch?v=lwHHf9QpPy8",
+    "credit": "Online Tamirci",
+    "start_s": 0,
+    "end_s": 54,
+    "chapter": "Lastik sırtının iç kenarında görülen düzensiz aşınma."
+  },
+  "stepne": {
+    "title": "Stepnenin yeri",
+    "source_url": "https://www.youtube.com/watch?v=NbDmW4PGZWQ",
+    "credit": "Tevhid Çocuk",
+    "start_s": 27,
+    "end_s": 68,
+    "chapter": "Bagajdaki yedek tekerin ve saklama yerinin gösterilmesi."
+  },
+  "kemer": {
+    "title": "Emniyet kemerinin geri sarma sorunu",
+    "source_url": "https://www.youtube.com/watch?v=0GyeWy5sGd0",
+    "credit": "Online Tamirci",
+    "start_s": 0,
+    "end_s": 45,
+    "chapter": "Geri sarılmayan kemer belirtisinin tanıtıldığı başlangıç."
+  },
+  "tpms": {
+    "title": "TPMS sistemi neyi izler?",
+    "source_url": "https://www.youtube.com/watch?v=2cA2zmbF8xM",
+    "credit": "AUTODOC España",
+    "start_s": 51,
+    "end_s": 84,
+    "chapter": "Lastik basıncını izleyen sistemin tanıtımı. Kaynak İspanyolca, sesli rehber Türkçe."
+  },
+  "kriko": {
+    "title": "Araç krikosunu tanı",
+    "source_url": "https://www.youtube.com/watch?v=NbDmW4PGZWQ",
+    "credit": "Tevhid Çocuk",
+    "start_s": 110,
+    "end_s": 155,
+    "chapter": "Tekerlek ekipmanı ve kriko bölümünün başlangıcı."
+  },
+  "rot": {
+    "title": "Z rot arızası nasıl fark edilir?",
+    "source_url": "https://www.youtube.com/watch?v=QbuDSD4Hbxo",
+    "credit": "Online Tamirci",
+    "start_s": 443,
+    "end_s": 488,
+    "chapter": "Ön takımda Z rotun belirtisini anlatan bölümün başlangıcı."
+  },
+  "yag": {
+    "title": "Yağ çubuğuyla seviyeyi kontrol etme",
+    "source_url": "https://www.youtube.com/watch?v=v6gOlDmWwu4",
+    "credit": "Online Tamirci",
+    "start_s": 48,
+    "end_s": 85,
+    "chapter": "Motor yağı seviyesini ölçmek için kullanılan çubuğun gösterilmesi."
+  },
+  "aku": {
+    "title": "Akü neden durduk yere biter?",
+    "source_url": "https://www.youtube.com/watch?v=h8rP0dLi4qU",
+    "credit": "Online Tamirci",
+    "start_s": 32,
+    "end_s": 73,
+    "chapter": "Araç park halindeyken akünün boşalması konusunun giriş bölümü."
+  },
   "hava": {
     "title": "Açık hava filtresi nedir?",
     "source_url": "https://www.youtube.com/watch?v=QrOQOjv8G44",
@@ -14,5 +134,29 @@
     "start_s": 640,
     "end_s": 688,
     "chapter": "Açık tip motor hava filtresinin ne olduğuna dair kaynak bölüm."
+  },
+  "antifriz": {
+    "title": "Antifriz koruması nasıl ölçülür?",
+    "source_url": "https://www.youtube.com/watch?v=8KPJlnknM3E",
+    "credit": "Online Tamirci",
+    "start_s": 20,
+    "end_s": 65,
+    "chapter": "Soğutma sıvısının donma korumasını ölçmeye ayrılan bölüm."
+  },
+  "sigorta": {
+    "title": "Araç sigortası ve sigorta paneli",
+    "source_url": "https://www.youtube.com/watch?v=pobMHPSzWks",
+    "credit": "Otomotiv Teknolojileri Eğitim Platformu",
+    "start_s": 0,
+    "end_s": 45,
+    "chapter": "Otomobil sigorta paneline adanmış eğitim videosunun ilk 45 saniyesi."
+  },
+  "sarj": {
+    "title": "Alternatör arızası belirtileri",
+    "source_url": "https://www.youtube.com/watch?v=hIROknuvF90",
+    "credit": "Online Tamirci",
+    "start_s": 37,
+    "end_s": 89,
+    "chapter": "Akü ve şarj devresi sorunlarında gözlemlenebilen belirtiler."
   }
 }
