@@ -4,12 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garaj Rehberi v2</title>
-<link rel="stylesheet" href="./style.css?v=audio2">
-<script src="./app.js?v=audio2" defer></script>
+<link rel="stylesheet" href="./style.css?v=clips3">
+<script src="./app.js?v=clips3" defer></script>
 </head>
 <body>
 <main>
 <header><p class="tag">ARAÇ PARÇALARINI TANI</p><h1>Garaj <em>Rehberi.</em></h1><p>Bir parçayı adıyla, görünüşüyle veya gördüğün belirtiyle tarif et. İlgili ses bölümünü dinle.</p></header>
+<section class="panel video-shelf" aria-labelledby="video-shelf-title">
+<h2 id="video-shelf-title">Video bölümleri</h2>
+<div class="video-shelf-list">
+<article><h3>Lastik basıncı gözle anlaşılır mı?</h3><p>Shoularify · 10:18–10:48</p>
+<div><button type="button" data-video-id="basinc" disabled>▶ Sitede oynat</button>
+<a href="https://www.youtube.com/watch?v=dv7tUi794qs&amp;t=618">YouTube’da aç ↗</a></div></article>
+<article><h3>Açık hava filtresi nedir?</h3><p>Online Tamirci · 10:40–11:28</p>
+<div><button type="button" data-video-id="hava" disabled>▶ Sitede oynat</button>
+<a href="https://www.youtube.com/watch?v=QrOQOjv8G44&amp;t=640">YouTube’da aç ↗</a></div></article>
+</div>
+</section>
 <div class="grid">
 <section class="panel">
 <form id="question-form">
@@ -38,12 +49,12 @@
 <h3 id="video-title"></h3>
 <p id="video-chapter"></p>
 <iframe id="video-frame" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
-<p class="source-caption"><span id="video-credit"></span> · <a id="video-source" target="_blank" rel="noopener noreferrer">YouTube’da başlangıçtan aç ↗</a></p>
+<p class="source-caption"><span id="video-credit"></span> · <a id="video-source">YouTube’da başlangıçtan aç ↗</a></p>
 <button id="switch-audio" type="button">Sesli bölüme geç</button>
 </section>
 <div id="video-option" class="video-option" hidden>
 <button id="switch-video" type="button">▶ İlgili videoyu izle</button>
-<a id="direct-video" target="_blank" rel="noopener noreferrer">YouTube’da aç ↗</a>
+<a id="direct-video">YouTube’da aç ↗</a>
 <p id="video-option-time" class="source-caption"></p>
 </div>
 <div id="audio-panel">

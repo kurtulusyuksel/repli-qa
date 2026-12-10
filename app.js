@@ -132,6 +132,7 @@ function showVideo() {
   get('audio-panel').hidden = true;
   get('video-option').hidden = true;
   get('video-panel').hidden = false;
+  get('video-panel').scrollIntoView({block: 'nearest'});
 }
 
 get('switch-audio').addEventListener('click', () => {
@@ -142,7 +143,7 @@ get('switch-audio').addEventListener('click', () => {
 });
 get('switch-video').addEventListener('click', showVideo);
 
-function present(row, label, reason, video = null) {
+function present(row, label, reason, video = null, playAudio = true) {
   stopVideo();
   selectedVideo = video;
   get('audio-panel').hidden = false;
@@ -174,7 +175,7 @@ function present(row, label, reason, video = null) {
     (row.end_s - row.start_s).toFixed(1).replace('.', ',') + ' saniyelik bölüm';
   status.textContent = 'SEÇİLEN KAYIT BÖLÜMÜ';
   get('details').hidden = false;
-  void startClip();
+  if (playAudio) void startClip();
 }
 
 audio.addEventListener('loadedmetadata', () => {
@@ -184,6 +185,18 @@ audio.addEventListener('loadedmetadata', () => {
 });
 
 Promise.all([catalog, videos]).then(([rows, media]) => {
+  document.querySelectorAll('[data-video-id]').forEach(control => {
+    const row = rows.find(item => item.clip_id === control.dataset.videoId);
+    const video = row && media[row.clip_id];
+    if (!video) return;
+    control.disabled = false;
+    control.addEventListener('click', () => {
+      if (get('submit').disabled) return;
+      audio.pause();
+      present(row, 'Katalog önizlemesi', 'Bu videoyu katalogdan doğrudan seçtin.', video, false);
+      showVideo();
+    });
+  });
   const topics = rows.filter(row => row.clip_id !== 'yardim');
   get('catalog-count').textContent = topics.length + ' bölüm · 3 kaynak';
   const render = () => {
