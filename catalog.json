@@ -97,9 +97,9 @@
     "clip_id": "basinc",
     "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
     "start_s": 10.2,
-    "end_s": 21.5,
+    "end_s": 28.2,
     "title": "Lastik basıncı",
-    "transcript": "Önerilen lastik basıncını sürücü kapısı çevresindeki etiketten veya kullanım kılavuzundan bul. Ön ve arka değerler farklı olabilir. Ölçümü lastikler soğukken yap.",
+    "transcript": "İki lastik gözle aynı görünebilir ama basınçları farklı olabilir. Doğru değeri öğrenmek için sürücü kapısının çevresindeki etikete veya araç kılavuzuna bak. Ön ve arka değerleri ayrı kontrol et. Soğuk lastikte bir ölçer kullan. Görüntüye bakmak ölçümün yerini tutmaz.",
     "tags": [
       "lastik basinc",
       "kac psi",
@@ -111,8 +111,8 @@
   {
     "clip_id": "dis",
     "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
-    "start_s": 21.5,
-    "end_s": 33.3,
+    "start_s": 28.2,
+    "end_s": 40.0,
     "title": "Lastik dişi",
     "transcript": "Lastik üzerindeki ana kanallar suyu tahliye eder. Kanalların arasındaki küçük kabartılar aşınma göstergesidir. Diş seviyesi bu kabartılara yaklaşırsa lastiği kontrol ettir.",
     "tags": [
@@ -123,8 +123,8 @@
   {
     "clip_id": "stepne",
     "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
-    "start_s": 33.3,
-    "end_s": 45.0,
+    "start_s": 40.0,
+    "end_s": 51.7,
     "title": "Stepne",
     "transcript": "Stepne genellikle bagaj tabanının altında bulunur. Bazı otomobillerde bunun yerine onarım kiti vardır. Geçici stepne varsa hız ve kullanım sınırlarını araç kılavuzundan öğren.",
     "tags": [
@@ -137,8 +137,8 @@
   {
     "clip_id": "kemer",
     "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
-    "start_s": 45.0,
-    "end_s": 59.9,
+    "start_s": 51.7,
+    "end_s": 66.6,
     "title": "Emniyet kemeri",
     "transcript": "Emniyet kemeri, ani bir yavaşlamada vücudun koltuktan öne fırlamasını sınırlar. Kayış omuzdan ve kalçanın üzerinden geçer. Kayışta kesik veya tokada tutmama varsa aracı kullanmadan önce bu parçayı servise kontrol ettir.",
     "tags": [
@@ -150,8 +150,8 @@
   {
     "clip_id": "tpms",
     "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
-    "start_s": 59.9,
-    "end_s": 74.2,
+    "start_s": 66.6,
+    "end_s": 80.9,
     "title": "Lastik basıncı uyarı ışığı",
     "transcript": "Lastiğe benzeyen ve içinde ünlem bulunan ışık, basınç izleme sistemine işaret eder. Işığın anlamı ve yanıp sönme şekli araca göre değişebilir. Basıncı soğuk lastikte ölçüp kapı etiketindeki değerle karşılaştır.",
     "tags": [
@@ -163,8 +163,8 @@
   {
     "clip_id": "kriko",
     "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
-    "start_s": 74.2,
-    "end_s": 88.7,
+    "start_s": 80.9,
+    "end_s": 95.4,
     "title": "Araç krikosu",
     "transcript": "Kriko aracı geçici olarak kaldıran araç gerecidir. Aracın altında çalışmak için tek başına destek olarak kullanılmaz. Krikonun konumunu ve üreticinin belirlediği kaldırma noktalarını araç kılavuzunun tekerlek bölümünde bulabilirsin.",
     "tags": [
@@ -176,8 +176,8 @@
   {
     "clip_id": "rot",
     "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
-    "start_s": 88.7,
-    "end_s": 105.8,
+    "start_s": 95.4,
+    "end_s": 112.5,
     "title": "Z rot ve denge çubuğu bağlantısı",
     "transcript": "Z rot, denge çubuğunu süspansiyona bağlayan kısa bir parçadır. Hareketi aktarmaya yardımcı olur. Tıkırtının pek çok nedeni olabilir ve yalnızca sesi dinleyerek bu parçanın arızalandığı kesinleşmez. Şüphe varsa bağlantıları serviste kontrol ettir.",
     "tags": [
@@ -215,9 +215,9 @@
     "clip_id": "hava",
     "source_url": "./sources/motor-ve-elektrik.mp3",
     "start_s": 38.0,
-    "end_s": 49.9,
+    "end_s": 55.7,
     "title": "Motor hava filtresi",
-    "transcript": "Motor hava filtresi motora giren havadaki parçacıkları tutar. Kabin polen filtresi farklı bir göreve sahiptir. Bakım tablosu filtreye ne zaman baktırman gerektiğini gösterir.",
+    "transcript": "Açık tip hava filtresi genellikle kutu dışında görünen konik bir parçadır. Standart motor hava filtresi ise çoğunlukla kapalı bir kutunun içindedir. İkisinin ortak görevi motora giren havadaki parçacıkları tutmaktır. Filtre seçimi ve bakımı için aracın üretici kılavuzuna bak.",
     "tags": [
       "hava filtr",
       "motor filtresi"
@@ -226,8 +226,8 @@
   {
     "clip_id": "antifriz",
     "source_url": "./sources/motor-ve-elektrik.mp3",
-    "start_s": 49.9,
-    "end_s": 63.1,
+    "start_s": 55.7,
+    "end_s": 68.9,
     "title": "Soğutma sıvısı",
     "transcript": "Genleşme kabında soğutma sıvısı bulunur. Motor sıcakken kapağı açma. Seviye kontrolü için motorun soğumasını bekle ve kılavuzdaki işaretleri kullan. Tekrar azalıyorsa servise danış.",
     "tags": [
@@ -239,8 +239,8 @@
   {
     "clip_id": "sigorta",
     "source_url": "./sources/motor-ve-elektrik.mp3",
-    "start_s": 63.1,
-    "end_s": 75.4,
+    "start_s": 68.9,
+    "end_s": 81.2,
     "title": "Sigorta kutusu",
     "transcript": "Sigorta elektrik devresini aşırı akıma karşı korur. Kutu konumunu ve devre şemasını kullanım kılavuzunda bul. Aynı sigorta tekrar atıyorsa elektrik sistemini servise kontrol ettir.",
     "tags": [
@@ -250,8 +250,8 @@
   {
     "clip_id": "sarj",
     "source_url": "./sources/motor-ve-elektrik.mp3",
-    "start_s": 75.4,
-    "end_s": 91.0,
+    "start_s": 81.2,
+    "end_s": 96.8,
     "title": "Şarj sistemi uyarı ışığı",
     "transcript": "Gösterge panelindeki akü biçimli simge, araç çalışırken şarj sistemiyle ilgili bir uyarı verebilir. Akü, alternatör ve bağlantılar bu sistemin parçalarıdır. Işığın anlamı ve güvenli durma konusunda aracının kılavuzundaki uyarıyı izle.",
     "tags": [
@@ -264,8 +264,8 @@
   {
     "clip_id": "yardim",
     "source_url": "./sources/motor-ve-elektrik.mp3",
-    "start_s": 91.0,
-    "end_s": 105.0,
+    "start_s": 96.8,
+    "end_s": 110.8,
     "title": "Soruyu netleştirelim",
     "transcript": "Bir parça adı veya tek bir belirti söyle. Örneğin, sileceğim camda iz bırakıyor, diye sorabilirsin. Birden fazla sorun varsa her birini ayrı yaz. Uygun klibi bu şekilde daha kolay bulabilirim.",
     "tags": []

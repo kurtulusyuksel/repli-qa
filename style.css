@@ -53,3 +53,7 @@ h1{font-size:clamp(3.1rem,8vw,7rem);line-height:.98}
 #video-chapter{margin:4px 0 12px;color:var(--muted);font-size:.85rem}
 #video-source{color:var(--lime)}
 #switch-video{margin-bottom:8px}
+
+.video-option{margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}
+.video-option a{display:inline-block;margin-left:10px;color:var(--lime);font-size:.85rem}
+.video-option .source-caption{margin-bottom:0}

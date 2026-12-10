@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garaj Rehberi v2</title>
-<link rel="stylesheet" href="./style.css?v=video1">
-<script src="./app.js?v=video1" defer></script>
+<link rel="stylesheet" href="./style.css?v=audio2">
+<script src="./app.js?v=audio2" defer></script>
 </head>
 <body>
 <main>
@@ -18,7 +18,7 @@
 <button id="submit">Klibi bul <span aria-hidden="true">→</span></button>
 </form>
 <button class="featured-video" type="button" data-featured-question="Lastik basıncını gözle anlayabilir miyim?">
-<span aria-hidden="true">▶</span><span><strong>Bir video bölümü dene</strong><small>Lastik basıncı · YouTube 10:18–10:48</small></span>
+<span aria-hidden="true">▶</span><span><strong>Sesli örneği dene</strong><small>Lastik basıncı · İstersen ilgili videoyu da izle</small></span>
 </button>
 <p class="tag examples">Örnek sorular</p>
 <div class="examples-grid">
@@ -41,7 +41,11 @@
 <p class="source-caption"><span id="video-credit"></span> · <a id="video-source" target="_blank" rel="noopener noreferrer">YouTube’da başlangıçtan aç ↗</a></p>
 <button id="switch-audio" type="button">Sesli bölüme geç</button>
 </section>
-<button id="switch-video" type="button" hidden>Video bölümüne dön</button>
+<div id="video-option" class="video-option" hidden>
+<button id="switch-video" type="button">▶ İlgili videoyu izle</button>
+<a id="direct-video" target="_blank" rel="noopener noreferrer">YouTube’da aç ↗</a>
+<p id="video-option-time" class="source-caption"></p>
+</div>
 <div id="audio-panel">
 <div class="player">
 <button id="play" type="button">Bölümü oynat</button>

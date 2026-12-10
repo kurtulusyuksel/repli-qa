@@ -13,7 +13,7 @@ const sources = {
 const sourceId = row => row.source_url.split('/').pop().replace(/\.mp3$/, '');
 const normalize = text => text.toLocaleLowerCase('tr').replaceAll('ı', 'i')
   .normalize('NFKD').replace(/\p{M}/gu, '').trim().replace(/\s+/g, ' ');
-const catalog = fetch('./catalog.json').then(response => {
+const catalog = fetch('./catalog.json?v=audio2').then(response => {
   if (!response.ok) throw new Error('Katalog alınamadı.');
   return response.json();
 });
@@ -21,7 +21,7 @@ catalog.catch(() => { status.textContent = 'KATALOG YÜKLENEMEDİ'; });
 let clip;
 let stopTimer;
 let selectedVideo;
-const videos = fetch('./videos.json').then(response => response.ok ? response.json() : {}).catch(() => ({}));
+const videos = fetch('./videos.json?v=audio2').then(response => response.ok ? response.json() : {}).catch(() => ({}));
 
 const selectionEndpoint = document.querySelector('meta[name="selection-endpoint"]')?.content || './api/route';
 const staticMode = location.hostname.endsWith('.github.io') && selectionEndpoint === './api/route';
@@ -130,14 +130,14 @@ function showVideo() {
   get('video-frame').title = video.title;
   get('video-frame').src = embed.href;
   get('audio-panel').hidden = true;
-  get('switch-video').hidden = true;
+  get('video-option').hidden = true;
   get('video-panel').hidden = false;
 }
 
 get('switch-audio').addEventListener('click', () => {
   stopVideo();
   get('audio-panel').hidden = false;
-  get('switch-video').hidden = false;
+  get('video-option').hidden = !selectedVideo;
   void startClip();
 });
 get('switch-video').addEventListener('click', showVideo);
@@ -146,9 +146,19 @@ function present(row, label, reason, video = null) {
   stopVideo();
   selectedVideo = video;
   get('audio-panel').hidden = false;
-  get('switch-video').hidden = true;
+  get('video-option').hidden = !selectedVideo;
+  if (selectedVideo) {
+    const original = new URL(selectedVideo.source_url);
+    original.searchParams.set('t', selectedVideo.start_s);
+    get('direct-video').href = original.href;
+    get('video-option-time').textContent = selectedVideo.credit + ' · ' +
+      clock(selectedVideo.start_s) + ' – ' + clock(selectedVideo.end_s);
+  } else {
+    get('direct-video').removeAttribute('href');
+  }
   clip = row;
   const source = new URL(row.source_url, document.baseURI);
+  source.searchParams.set('v', 'audio2');
   audio.src = source.href;
   audio.currentTime = row.start_s;
   get('source').href = source.href;
@@ -164,8 +174,7 @@ function present(row, label, reason, video = null) {
     (row.end_s - row.start_s).toFixed(1).replace('.', ',') + ' saniyelik bölüm';
   status.textContent = 'SEÇİLEN KAYIT BÖLÜMÜ';
   get('details').hidden = false;
-  if (selectedVideo) showVideo();
-  else void startClip();
+  void startClip();
 }
 
 audio.addEventListener('loadedmetadata', () => {
