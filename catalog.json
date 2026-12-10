@@ -1,0 +1,273 @@
+[
+  {
+    "clip_id": "silecek",
+    "source_url": "./sources/gorus-ve-kabin.mp3",
+    "start_s": 10.2,
+    "end_s": 23.3,
+    "title": "Silecek lastiği",
+    "transcript": "Camda iz veya atlama görüyorsan önce camı temizle. Lastiğin kenarında yırtık olup olmadığına bak. Değişim gerekirse ölçüyü, bağlantı tipini ve servis konumunu araç kılavuzundan kontrol et.",
+    "tags": [
+      "silecek",
+      "camda iz",
+      "cami silen lastik",
+      "cami silen kol"
+    ]
+  },
+  {
+    "clip_id": "cam-suyu",
+    "source_url": "./sources/gorus-ve-kabin.mp3",
+    "start_s": 23.3,
+    "end_s": 35.8,
+    "title": "Cam suyu",
+    "transcript": "Cam yıkama sıvısı haznesini ön cam ve püskürtme simgesinden tanıyabilirsin. Emin değilsen kaput altı şemasına bak. Kılavuzda önerilen ve hava koşullarına uygun cam yıkama sıvısını seç.",
+    "tags": [
+      "cam suyu",
+      "cam yikama",
+      "on cama su fiskirt",
+      "on cama su puskur"
+    ]
+  },
+  {
+    "clip_id": "polen",
+    "source_url": "./sources/gorus-ve-kabin.mp3",
+    "start_s": 35.8,
+    "end_s": 47.6,
+    "title": "Polen filtresi",
+    "transcript": "Polen filtresi kabine giren havadaki polen ve tozun bir kısmını tutar. Konumu araçtan araca değişir. Bakım tablosundan değişim aralığını, kılavuzdan konumunu kontrol et.",
+    "tags": [
+      "polen filtr",
+      "kabin filtr"
+    ]
+  },
+  {
+    "clip_id": "far",
+    "source_url": "./sources/gorus-ve-kabin.mp3",
+    "start_s": 47.6,
+    "end_s": 59.5,
+    "title": "Far ve ampul",
+    "transcript": "Bazı farlarda ampul, bazılarında bütünleşik led modülü bulunur. Üreticinin kılavuzundaki aydınlatma bölümünden hangi sistemin bulunduğunu ve servis gerekip gerekmediğini kontrol et.",
+    "tags": [
+      "far ampul",
+      "farim",
+      "on far",
+      "far yan"
+    ]
+  },
+  {
+    "clip_id": "sinyal",
+    "source_url": "./sources/gorus-ve-kabin.mp3",
+    "start_s": 59.5,
+    "end_s": 76.4,
+    "title": "Sinyal kolu",
+    "transcript": "Dönüş sinyali, diğer sürücülere yön değiştirme niyetini gösterir. Kol çoğu araçta direksiyonun yanında bulunur. Gösterge panelindeki ok, sinyalin hangi tarafta çalıştığını belirtir. Olağandan hızlı yanıp sönüyorsa aydınlatma sistemini kontrol ettir.",
+    "tags": [
+      "sinyal kol",
+      "donus sinyal",
+      "direksiyonun solundaki kol"
+    ]
+  },
+  {
+    "clip_id": "rezistans",
+    "source_url": "./sources/gorus-ve-kabin.mp3",
+    "start_s": 76.4,
+    "end_s": 92.4,
+    "title": "Arka cam rezistansı",
+    "transcript": "Arka camdaki yatay ince çizgiler elektrikle ısınan rezistans telleridir. Arka cam buğu düğmesi bu telleri çalıştırır. Camı temizlerken çizgilere zarar verebilecek sert bir kazıyıcı kullanma. Düğmenin simgesini araç kılavuzunda bulabilirsin.",
+    "tags": [
+      "arka cam rezistans",
+      "arka cam cizgi",
+      "arka camdaki ince teller"
+    ]
+  },
+  {
+    "clip_id": "havalandirma",
+    "source_url": "./sources/gorus-ve-kabin.mp3",
+    "start_s": 92.4,
+    "end_s": 108.1,
+    "title": "İç hava dolaşımı düğmesi",
+    "transcript": "Araç silueti içinde dönen ok, iç hava dolaşımı düğmesidir. Etkin olduğunda sistem kabin havasını yeniden dolaştırır. Camlar buğulanıyorsa kılavuzdaki cam buğu çözme ayarını seç. Bu düğme polen filtresinden farklı bir işlev görür.",
+    "tags": [
+      "ic hava dolasim",
+      "hava devirdaim",
+      "araba icinde donen ok",
+      "araba icindeki donen ok"
+    ]
+  },
+  {
+    "clip_id": "basinc",
+    "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
+    "start_s": 10.2,
+    "end_s": 21.5,
+    "title": "Lastik basıncı",
+    "transcript": "Önerilen lastik basıncını sürücü kapısı çevresindeki etiketten veya kullanım kılavuzundan bul. Ön ve arka değerler farklı olabilir. Ölçümü lastikler soğukken yap.",
+    "tags": [
+      "lastik basinc",
+      "kac psi",
+      "basinc etiket",
+      "lastiklere kac hava",
+      "tekerlere kac hava"
+    ]
+  },
+  {
+    "clip_id": "dis",
+    "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
+    "start_s": 21.5,
+    "end_s": 33.3,
+    "title": "Lastik dişi",
+    "transcript": "Lastik üzerindeki ana kanallar suyu tahliye eder. Kanalların arasındaki küçük kabartılar aşınma göstergesidir. Diş seviyesi bu kabartılara yaklaşırsa lastiği kontrol ettir.",
+    "tags": [
+      "lastik dis",
+      "asinma gosterg"
+    ]
+  },
+  {
+    "clip_id": "stepne",
+    "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
+    "start_s": 33.3,
+    "end_s": 45.0,
+    "title": "Stepne",
+    "transcript": "Stepne genellikle bagaj tabanının altında bulunur. Bazı otomobillerde bunun yerine onarım kiti vardır. Geçici stepne varsa hız ve kullanım sınırlarını araç kılavuzundan öğren.",
+    "tags": [
+      "stepne",
+      "yedek lastik",
+      "bagaj tabanindaki yedek teker",
+      "patlak icin yedek teker"
+    ]
+  },
+  {
+    "clip_id": "kemer",
+    "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
+    "start_s": 45.0,
+    "end_s": 59.9,
+    "title": "Emniyet kemeri",
+    "transcript": "Emniyet kemeri, ani bir yavaşlamada vücudun koltuktan öne fırlamasını sınırlar. Kayış omuzdan ve kalçanın üzerinden geçer. Kayışta kesik veya tokada tutmama varsa aracı kullanmadan önce bu parçayı servise kontrol ettir.",
+    "tags": [
+      "emniyet kemer",
+      "kemer tok",
+      "koltuktaki kayis"
+    ]
+  },
+  {
+    "clip_id": "tpms",
+    "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
+    "start_s": 59.9,
+    "end_s": 74.2,
+    "title": "Lastik basıncı uyarı ışığı",
+    "transcript": "Lastiğe benzeyen ve içinde ünlem bulunan ışık, basınç izleme sistemine işaret eder. Işığın anlamı ve yanıp sönme şekli araca göre değişebilir. Basıncı soğuk lastikte ölçüp kapı etiketindeki değerle karşılaştır.",
+    "tags": [
+      "tpms",
+      "lastik basinci uyari",
+      "at nali isareti"
+    ]
+  },
+  {
+    "clip_id": "kriko",
+    "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
+    "start_s": 74.2,
+    "end_s": 88.7,
+    "title": "Araç krikosu",
+    "transcript": "Kriko aracı geçici olarak kaldıran araç gerecidir. Aracın altında çalışmak için tek başına destek olarak kullanılmaz. Krikonun konumunu ve üreticinin belirlediği kaldırma noktalarını araç kılavuzunun tekerlek bölümünde bulabilirsin.",
+    "tags": [
+      "arac kriko",
+      "bagajdaki kaldirac",
+      "arac kaldirma noktasi"
+    ]
+  },
+  {
+    "clip_id": "rot",
+    "source_url": "./sources/tekerlek-ve-guvenlik.mp3",
+    "start_s": 88.7,
+    "end_s": 105.8,
+    "title": "Z rot ve denge çubuğu bağlantısı",
+    "transcript": "Z rot, denge çubuğunu süspansiyona bağlayan kısa bir parçadır. Hareketi aktarmaya yardımcı olur. Tıkırtının pek çok nedeni olabilir ve yalnızca sesi dinleyerek bu parçanın arızalandığı kesinleşmez. Şüphe varsa bağlantıları serviste kontrol ettir.",
+    "tags": [
+      "z rot",
+      "z-rot",
+      "viraj demiri",
+      "denge cubugu baglanti"
+    ]
+  },
+  {
+    "clip_id": "yag",
+    "source_url": "./sources/motor-ve-elektrik.mp3",
+    "start_s": 10.2,
+    "end_s": 23.6,
+    "title": "Motor yağı seviyesi",
+    "transcript": "Yağ seviyesinin nasıl ölçüleceğini araç kılavuzundan öğren. Bazı araçlarda yağ çubuğu, bazılarında elektronik ölçüm bulunur. Kılavuzdaki düz zemin, motor sıcaklığı ve bekleme koşullarını izle.",
+    "tags": [
+      "motor yag",
+      "yag cubug"
+    ]
+  },
+  {
+    "clip_id": "aku",
+    "source_url": "./sources/motor-ve-elektrik.mp3",
+    "start_s": 23.6,
+    "end_s": 38.0,
+    "title": "Akü",
+    "transcript": "On iki voltluk akü, araçtaki çeşitli elektrikli sistemleri besler. Konumu kaput altında veya bagajda olabilir. Akü zayıflığı şüphesinde servis ölçümü, belirtilere bakarak tahmin yürütmekten daha güvenilirdir.",
+    "tags": [
+      "aku",
+      "batarya"
+    ]
+  },
+  {
+    "clip_id": "hava",
+    "source_url": "./sources/motor-ve-elektrik.mp3",
+    "start_s": 38.0,
+    "end_s": 49.9,
+    "title": "Motor hava filtresi",
+    "transcript": "Motor hava filtresi motora giren havadaki parçacıkları tutar. Kabin polen filtresi farklı bir göreve sahiptir. Bakım tablosu filtreye ne zaman baktırman gerektiğini gösterir.",
+    "tags": [
+      "hava filtr",
+      "motor filtresi"
+    ]
+  },
+  {
+    "clip_id": "antifriz",
+    "source_url": "./sources/motor-ve-elektrik.mp3",
+    "start_s": 49.9,
+    "end_s": 63.1,
+    "title": "Soğutma sıvısı",
+    "transcript": "Genleşme kabında soğutma sıvısı bulunur. Motor sıcakken kapağı açma. Seviye kontrolü için motorun soğumasını bekle ve kılavuzdaki işaretleri kullan. Tekrar azalıyorsa servise danış.",
+    "tags": [
+      "antifriz",
+      "sogutma sivi",
+      "genlesme kab"
+    ]
+  },
+  {
+    "clip_id": "sigorta",
+    "source_url": "./sources/motor-ve-elektrik.mp3",
+    "start_s": 63.1,
+    "end_s": 75.4,
+    "title": "Sigorta kutusu",
+    "transcript": "Sigorta elektrik devresini aşırı akıma karşı korur. Kutu konumunu ve devre şemasını kullanım kılavuzunda bul. Aynı sigorta tekrar atıyorsa elektrik sistemini servise kontrol ettir.",
+    "tags": [
+      "sigorta"
+    ]
+  },
+  {
+    "clip_id": "sarj",
+    "source_url": "./sources/motor-ve-elektrik.mp3",
+    "start_s": 75.4,
+    "end_s": 91.0,
+    "title": "Şarj sistemi uyarı ışığı",
+    "transcript": "Gösterge panelindeki akü biçimli simge, araç çalışırken şarj sistemiyle ilgili bir uyarı verebilir. Akü, alternatör ve bağlantılar bu sistemin parçalarıdır. Işığın anlamı ve güvenli durma konusunda aracının kılavuzundaki uyarıyı izle.",
+    "tags": [
+      "sarj uyari",
+      "aku isareti",
+      "akunun kirmizi simgesi",
+      "alternator"
+    ]
+  },
+  {
+    "clip_id": "yardim",
+    "source_url": "./sources/motor-ve-elektrik.mp3",
+    "start_s": 91.0,
+    "end_s": 105.0,
+    "title": "Soruyu netleştirelim",
+    "transcript": "Bir parça adı veya tek bir belirti söyle. Örneğin, sileceğim camda iz bırakıyor, diye sorabilirsin. Birden fazla sorun varsa her birini ayrı yaz. Uygun klibi bu şekilde daha kolay bulabilirim.",
+    "tags": []
+  }
+]
