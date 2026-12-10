@@ -20,6 +20,8 @@ const catalog = fetch('./catalog.json').then(response => {
 catalog.catch(() => { status.textContent = 'KATALOG YÜKLENEMEDİ'; });
 let clip;
 let stopTimer;
+let selectedVideo;
+const videos = fetch('./videos.json').then(response => response.ok ? response.json() : {}).catch(() => ({}));
 
 const selectionEndpoint = document.querySelector('meta[name="selection-endpoint"]')?.content || './api/route';
 const staticMode = location.hostname.endsWith('.github.io') && selectionEndpoint === './api/route';
@@ -103,7 +105,48 @@ audio.addEventListener('timeupdate', () => { showProgress(); checkEnd(); });
 audio.addEventListener('seeked', checkEnd);
 button.addEventListener('click', () => { if (audio.paused) void startClip(); else audio.pause(); });
 
-function present(row, label, reason) {
+function stopVideo() {
+  get('video-panel').hidden = true;
+  get('video-frame').removeAttribute('src');
+}
+
+function showVideo() {
+  if (!selectedVideo) return;
+  audio.pause();
+  const video = selectedVideo;
+  const original = new URL(video.source_url);
+  const id = original.searchParams.get('v');
+  if (original.hostname !== 'www.youtube.com' || !id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+  const embed = new URL('https://www.youtube-nocookie.com/embed/' + id);
+  embed.search = new URLSearchParams({
+    start: video.start_s, end: video.end_s, autoplay: 1, rel: 0, playsinline: 1,
+    enablejsapi: 1, origin: location.origin
+  }).toString();
+  original.searchParams.set('t', video.start_s);
+  get('video-title').textContent = video.title;
+  get('video-chapter').textContent = video.chapter;
+  get('video-credit').textContent = video.credit + ' · ' + clock(video.start_s) + ' – ' + clock(video.end_s);
+  get('video-source').href = original.href;
+  get('video-frame').title = video.title;
+  get('video-frame').src = embed.href;
+  get('audio-panel').hidden = true;
+  get('switch-video').hidden = true;
+  get('video-panel').hidden = false;
+}
+
+get('switch-audio').addEventListener('click', () => {
+  stopVideo();
+  get('audio-panel').hidden = false;
+  get('switch-video').hidden = false;
+  void startClip();
+});
+get('switch-video').addEventListener('click', showVideo);
+
+function present(row, label, reason, video = null) {
+  stopVideo();
+  selectedVideo = video;
+  get('audio-panel').hidden = false;
+  get('switch-video').hidden = true;
   clip = row;
   const source = new URL(row.source_url, document.baseURI);
   audio.src = source.href;
@@ -121,7 +164,8 @@ function present(row, label, reason) {
     (row.end_s - row.start_s).toFixed(1).replace('.', ',') + ' saniyelik bölüm';
   status.textContent = 'SEÇİLEN KAYIT BÖLÜMÜ';
   get('details').hidden = false;
-  void startClip();
+  if (selectedVideo) showVideo();
+  else void startClip();
 }
 
 audio.addEventListener('loadedmetadata', () => {
@@ -130,7 +174,7 @@ audio.addEventListener('loadedmetadata', () => {
   get('source-range').style.width = ((clip.end_s - clip.start_s) / audio.duration * 100) + '%';
 });
 
-catalog.then(rows => {
+Promise.all([catalog, videos]).then(([rows, media]) => {
   const topics = rows.filter(row => row.clip_id !== 'yardim');
   get('catalog-count').textContent = topics.length + ' bölüm · 3 kaynak';
   const render = () => {
@@ -143,12 +187,12 @@ catalog.then(rows => {
       const title = document.createElement('strong');
       title.textContent = row.title;
       const note = document.createElement('small');
-      note.textContent = sources[sourceId(row)] + ' · ' + clock(row.start_s) + ' – ' + clock(row.end_s);
+      note.textContent = (media[row.clip_id] ? 'Video + ses · ' : '') + sources[sourceId(row)] + ' · ' + clock(row.start_s) + ' – ' + clock(row.end_s);
       card.append(title, note);
       card.addEventListener('click', () => {
         if (get('submit').disabled) return;
         audio.pause();
-        present(row, 'Katalog önizlemesi', 'Bu bölümü katalogdan doğrudan açtın.');
+        present(row, 'Katalog önizlemesi', 'Bu bölümü katalogdan doğrudan açtın.', media[row.clip_id]);
         get('clip-title').scrollIntoView({block: 'nearest'});
       });
       return card;
@@ -159,9 +203,9 @@ catalog.then(rows => {
   render();
 }).catch(() => {});
 
-document.querySelectorAll('[data-question]').forEach(button => {
+document.querySelectorAll('[data-question], [data-featured-question]').forEach(button => {
   button.addEventListener('click', () => {
-    get('question').value = button.dataset.question;
+    get('question').value = button.dataset.question || button.dataset.featuredQuestion;
     form.requestSubmit();
   });
 });
@@ -171,6 +215,7 @@ form.addEventListener('submit', async event => {
   if (get('submit').disabled) return;
   get('submit').disabled = true;
   audio.pause();
+  stopVideo();
   clip = null;
   get('details').hidden = true;
   status.textContent = 'BEKLEME DÖNGÜSÜ';
@@ -180,7 +225,7 @@ form.addEventListener('submit', async event => {
   const submittedAt = performance.now();
   let decision;
   try {
-    const rows = await catalog;
+    const [rows, media] = await Promise.all([catalog, videos]);
     try {
       const question = get('question').value;
       if (staticMode) {
@@ -204,7 +249,7 @@ form.addEventListener('submit', async event => {
     const delay = 500 - (performance.now() - submittedAt);
     if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
     waiting.pause();
-    present(clip, labels[decision.layer] + ' · ' + decision.latency_ms + ' ms', decision.reason);
+    present(clip, labels[decision.layer] + ' · ' + decision.latency_ms + ' ms', decision.reason, media[clip.clip_id]);
   } catch {
     status.textContent = 'KATALOG HATASI';
     get('clip-title').textContent = 'Katalog şu anda açılamıyor.';

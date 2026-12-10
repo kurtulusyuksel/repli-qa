@@ -17,7 +17,10 @@
 <textarea id="question" maxlength="500" rows="3" placeholder="Camı silen lastik çizgi bırakıyor…"></textarea>
 <button id="submit">Klibi bul <span aria-hidden="true">→</span></button>
 </form>
-<p class="tag examples">Sınıfta dene</p>
+<button class="featured-video" type="button" data-featured-question="Lastik basıncını gözle anlayabilir miyim?">
+<span aria-hidden="true">▶</span><span><strong>Bir video bölümü dene</strong><small>Lastik basıncı · YouTube 10:18–10:48</small></span>
+</button>
+<p class="tag examples">Örnek sorular</p>
 <div class="examples-grid">
 <button type="button" data-question="Camı silen lastik çizgi bırakıyor"><small>Normal soru</small><strong>Camda çizgi kalıyor</strong></button>
 <button type="button" data-question="Akü mü sigorta mı?"><small>Belirsiz soru</small><strong>Akü mü, sigorta mı?</strong></button>
@@ -31,6 +34,15 @@
 <audio id="waiting" src="./waiting.mp3" preload="auto" loop></audio>
 <audio id="clip-audio" preload="metadata"></audio>
 <div id="details" hidden>
+<section id="video-panel" class="video-panel" aria-labelledby="video-title" hidden>
+<h3 id="video-title"></h3>
+<p id="video-chapter"></p>
+<iframe id="video-frame" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+<p class="source-caption"><span id="video-credit"></span> · <a id="video-source" target="_blank" rel="noopener noreferrer">YouTube’da başlangıçtan aç ↗</a></p>
+<button id="switch-audio" type="button">Sesli bölüme geç</button>
+</section>
+<button id="switch-video" type="button" hidden>Video bölümüne dön</button>
+<div id="audio-panel">
 <div class="player">
 <button id="play" type="button">Bölümü oynat</button>
 <span id="times"></span>
@@ -39,9 +51,10 @@
 <div class="source-track" aria-hidden="true"><span id="source-range"></span></div>
 <p id="source-caption" class="source-caption"></p>
 <p><a id="source" target="_blank" rel="noopener noreferrer">Kaydın tamamını aç ↗</a></p>
+</div>
 <h3>Neden bu klip?</h3><p id="reason"></p>
 <p class="tag" id="metrics"></p>
-<details><summary>Transkript</summary><p id="transcript"></p></details>
+<details><summary>Sesli bölümün transkripti</summary><p id="transcript"></p></details>
 </div>
 </section>
 </div>
